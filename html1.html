@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WanderWorld – India Tourism</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0b3d2e;--green:#14794f;--mint:#e9f5ee;--white:#fff;--ink:#1d2b25}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.6}
+h1,h2,h3,.logo{font-family:Fraunces,Georgia,serif;line-height:1.2}
+header{position:sticky;top:0;z-index:5;background:var(--white);border-bottom:1px solid #d8e9df}
+nav{max-width:1100px;margin:auto;min-height:68px;padding:0 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.logo{font-size:1.4rem;color:var(--deep);text-decoration:none}
+nav ul{display:flex;gap:28px;list-style:none}
+nav ul a{color:var(--ink);text-decoration:none;font-weight:600;padding:6px 0;border-bottom:2px solid transparent}
+nav ul a:hover,nav ul a.active{color:var(--green);border-color:var(--green)}
+#menu{display:none}
+.hero{min-height:82vh;display:flex;align-items:center;color:#fff;background:linear-gradient(90deg,rgba(5,40,28,.85),rgba(5,40,28,.15)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Taj_Mahal,_Agra,_India_edit3.jpg?width=1920") center/cover,var(--deep)}
+.wrap{width:100%;max-width:1100px;margin:auto;padding:0 20px}
+h1{font-size:clamp(2.4rem,6vw,4.4rem);max-width:12em}
+.hero p{font-size:1.2rem;margin:16px 0 28px}
+.search{display:flex;gap:8px;max-width:520px}
+input,select,textarea,button{font:inherit;border-radius:8px}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #b9d3c4;background:#fff;color:var(--ink)}
+button,.btn{background:var(--green);color:#fff;border:0;padding:12px 22px;font-weight:600;cursor:pointer}
+button:hover{background:#0f633f}
+:focus-visible{outline:3px solid #7ed6a5;outline-offset:2px}
+section{padding:72px 0}
+.tint{background:var(--mint)}
+h2{font-size:2.1rem;color:var(--deep);margin-bottom:8px}
+.intro{margin-bottom:28px}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(4,1fr)}
+.card{border:1px solid #d8e9df;border-radius:14px;overflow:hidden;background:#fff}
+.photo{height:210px;background:linear-gradient(135deg,var(--green),var(--deep))}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.body{padding:18px}
+.body p{margin:6px 0 14px}
+#empty{margin-top:20px}
+.pkgs{grid-template-columns:repeat(3,1fr)}
+.pkg{background:#fff;border-radius:14px;padding:26px;border-top:5px solid var(--green);display:flex;flex-direction:column;gap:10px}
+.pkg ul{padding-left:18px;flex:1}
+.price{font-size:1.8rem;font-weight:600;color:var(--green)}
+.price small{font-size:.9rem;color:var(--ink);font-weight:400}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+form{display:grid;gap:14px}
+label{font-weight:600;display:grid;gap:5px}
+#status{font-weight:600;color:var(--green)}
+footer{background:var(--deep);color:#fff;text-align:center;padding:28px 20px;font-size:.9rem}
+footer a{color:#fff}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.pkgs,.two{grid-template-columns:1fr}}
+@media(max-width:640px){
+#menu{display:block;padding:8px 14px}
+nav ul{display:none;width:100%;flex-direction:column;gap:4px;padding-bottom:14px}
+nav ul.open{display:flex}
+.grid{grid-template-columns:1fr}
+.search{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<nav>
+  <a class="logo" href="#home">WanderWorld</a>
+  <button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+  <ul id="links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap">
+    <h1>Discover India. Experience its beauty.</h1>
+    <p>Monuments, backwaters, hill stations and royal cities.</p>
+    <form class="search" id="searchForm" role="search">
+      <input id="search" type="search" placeholder="Try “Kerala” or “hills”" aria-label="Search destinations">
+      <button>Search</button>
+    </form>
+  </div>
+</section>
+
+<section id="destinations">
+  <div class="wrap">
+    <h2>Destinations</h2>
+    <p class="intro">Search by place, state or interest.</p>
+    <div class="grid" id="cards"></div>
+    <p id="empty" hidden>No destinations match your search. Try Agra, hills or palace, or <button id="clear">show all</button></p>
+  </div>
+</section>
+
+<section class="tint" id="packages">
+  <div class="wrap">
+    <h2>Travel packages</h2>
+    <p class="intro">Sample prices per person on twin sharing. Flights are not included.</p>
+    <div class="grid pkgs">
+      <article class="pkg"><h3>Golden Triangle</h3><p>5 days / 4 nights</p><div class="price">₹18,999 <small>per person</small></div>
+        <ul><li>Delhi, Agra and Jaipur</li><li>Hotel stay with breakfast</li><li>Private car transfers</li></ul>
+        <button data-place="Golden Triangle">Enquire now</button></article>
+      <article class="pkg"><h3>Kerala Backwaters</h3><p>6 days / 5 nights</p><div class="price">₹24,499 <small>per person</small></div>
+        <ul><li>Kochi, Munnar and Alleppey</li><li>One night on a houseboat</li><li>Breakfast and transfers</li></ul>
+        <button data-place="Kerala">Enquire now</button></article>
+      <article class="pkg"><h3>Ooty Hill Escape</h3><p>4 days / 3 nights</p><div class="price">₹12,999 <small>per person</small></div>
+        <ul><li>Ooty and Coonoor</li><li>Nilgiri toy train, subject to availability</li><li>Tea estate visit</li></ul>
+        <button data-place="Ooty">Enquire now</button></article>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About us</h2>
+    <p>WanderWorld is a travel and tourism website that helps you explore India. Browse popular destinations, compare sample packages by duration and price, and send us an enquiry about the trip you have in mind.</p>
+  </div>
+</section>
+
+<section class="tint" id="contact">
+  <div class="wrap two">
+    <div>
+      <h2>Contact us</h2>
+      <p>Tell us where you want to go and what kind of holiday you enjoy.</p>
+    </div>
+    <form id="contactForm">
+      <label>Name<input name="name" required autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Destination
+        <select name="destination" id="destination" required>
+          <option value="">Choose a destination</option>
+          <option>Taj Mahal</option><option>Kerala</option><option>Ooty</option><option>Jaipur</option><option>Golden Triangle</option>
+        </select>
+      </label>
+      <label>Message<textarea name="message" rows="4" required></textarea></label>
+      <button>Send message</button>
+      <p id="status" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>© <span id="year"></span> WanderWorld – India Tourism</p>
+  <p>Photos from <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> contributors.</p>
+</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const places = [
+  ["Taj Mahal","Agra, Uttar Pradesh","The white marble monument to love beside the Yamuna.","Taj_Mahal_(Edited).jpeg","monument history heritage"],
+  ["Kerala","South India","Palm-lined backwaters, houseboats and spice country.","Houseboat_Thevally_Bridge_Ashtamudi_Kollam_Mar22_R16_05860.jpg","backwaters nature houseboat alleppey munnar"],
+  ["Ooty","Nilgiris, Tamil Nadu","Cool hills, tea gardens and the mountain railway.","Nilgiris_Tea_Plantation.jpg","hills tea hill station train"],
+  ["Jaipur","Rajasthan","The Pink City of forts, palaces and bazaars.","Hawa_Mahal_on_a_stormy_afternoon.jpg","palace fort heritage hawa mahal"]
+];
+
+$("#cards").innerHTML = places.map(([name, where, text, file, tags]) => `
+  <article class="card" data-search="${[name, where, text, tags].join(" ").toLowerCase()}">
+    <div class="photo"><img loading="lazy" alt="${name}" onerror="this.remove()"
+      src="https://commons.wikimedia.org/wiki/Special:FilePath/${file}?width=960"></div>
+    <div class="body"><h3>${name}</h3><small>${where}</small><p>${text}</p>
+    <button data-place="${name}">Plan this trip</button></div>
+  </article>`).join("");
+
+function filter() {
+  const q = $("#search").value.trim().toLowerCase();
+  let found = 0;
+  document.querySelectorAll(".card").forEach(c => {
+    c.hidden = !c.dataset.search.includes(q);
+    if (!c.hidden) found++;
+  });
+  $("#empty").hidden = found > 0;
+}
+$("#search").addEventListener("input", filter);
+$("#searchForm").addEventListener("submit", e => {
+  e.preventDefault();
+  filter();
+  $("#destinations").scrollIntoView();
+});
+$("#clear").onclick = () => { $("#search").value = ""; filter(); };
+
+document.querySelectorAll("[data-place]").forEach(b => b.onclick = () => {
+  $("#destination").value = b.dataset.place;
+  $("#contact").scrollIntoView();
+});
+
+$("#menu").onclick = () => $("#menu").setAttribute("aria-expanded", $("#links").classList.toggle("open"));
+$("#links").onclick = e => {
+  if (e.target.tagName === "A") {
+    $("#links").classList.remove("open");
+    $("#menu").setAttribute("aria-expanded", false);
+  }
+};
+
+const links = document.querySelectorAll("#links a");
+const watcher = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle("active", a.hash === "#" + e.target.id));
+}), { rootMargin: "-45% 0px -50% 0px" });
+document.querySelectorAll("main section").forEach(s => watcher.observe(s));
+
+$("#contactForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const data = new FormData(e.target);
+  if (!data.get("name").trim() || !data.get("message").trim()) {
+    $("#status").textContent = "Please fill in your name and message.";
+    return;
+  }
+  $("#status").textContent = `Thank you, ${data.get("name").trim()}. Your ${data.get("destination")} enquiry is complete. This is a demo, so nothing was sent.`;
+  e.target.reset();
+});
+
+$("#year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
